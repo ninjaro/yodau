@@ -150,7 +150,7 @@ jobs:
 
       - name: Upload Pages artifact
         if: ${{ success() && steps.publication.outcome == 'success' }}
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: .ecosystem/sphinx/html
 
