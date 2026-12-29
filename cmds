@@ -1,6 +1,6 @@
 list-streams
-add-stream /home/yarro/Videos/BigBuckBunny.mp4
-add-stream /home/yarro/Videos/ElephantsDream.mp4
+add-stream /path/to/videos/BigBuckBunny.mp4
+add-stream /path/to/videos/ElephantsDream.mp4
 list-streams
 start-stream video0
 start-stream video1

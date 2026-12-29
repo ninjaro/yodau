@@ -1,0 +1,6 @@
+#ifndef YODAU_APP_WIDGETS_LINE_WAVE_RENDERER_HPP
+#define YODAU_APP_WIDGETS_LINE_WAVE_RENDERER_HPP
+
+#include "widgets/line_wave_renderer/paint.hpp"
+
+#endif // YODAU_APP_WIDGETS_LINE_WAVE_RENDERER_HPP
