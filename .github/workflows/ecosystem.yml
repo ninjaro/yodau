@@ -1,0 +1,43 @@
+# Installed by ecosystem-bot (thin entrypoint); do not edit. Regenerate with
+# node ecosystem-bot/tooling/thin.cjs install. Orchestration lives in the pinned
+# Bot-owned reusable workflows below; this file keeps only events, permissions
+# and project choices. Permissions are granted per job: security-events for the
+# reusable CodeQL job, Pages/OIDC only to the deployment job when one exists.
+name: Ecosystem
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ecosystem-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ecosystem:
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: ninecosystem/ecosystem-bot/.github/workflows/bot-ecosystem-ci.yml@f35564c3b743e0af3125da721bc79152a7eaadcb
+    with:
+      source-sha: ${{ github.event.pull_request.head.sha || github.sha }}
+      pages: true
+      coverage: true
+      tool-repository: ninecosystem/ecosystem
+      tool-sha: a541c074cae69aa5949e8d312e0a9f17409ae5c5
+      consumers: >-
+        [{"name":"yodau","path":".","apt":"qt6-base-dev qt6-svg-dev qt6-svg-plugins qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libclang-rt-23-dev libkf6coreaddons-dev libkf6i18n-dev libkf6xmlgui-dev libkf6configwidgets-dev libkf6widgetsaddons-dev nlohmann-json3.12-dev libgtest-dev libbenchmark-dev qt6-multimedia-dev libopencv-dev libcxxopts-dev ffmpeg","red_probe":""}]
+  pages:
+    needs: ecosystem
+    permissions:
+      pages: write
+      id-token: write
+    uses: ninecosystem/ecosystem-bot/.github/workflows/bot-ecosystem-pages.yml@f35564c3b743e0af3125da721bc79152a7eaadcb
+    with:
+      source-sha: ${{ github.event.pull_request.head.sha || github.sha }}
+

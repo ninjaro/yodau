@@ -12,3 +12,13 @@ processing or data ownership.
 
 Only current internal formats and interfaces are supported. Malformed input is
 rejected; a rejected import does not partially replace live configuration.
+
+```{toctree}
+:hidden:
+
+algorithms
+desktop_profiles
+android
+headless_daemon
+persistence
+```

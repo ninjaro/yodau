@@ -1,9 +1,14 @@
 {
-  "ecosystem_repository": "ninjaro/ecosystem",
-  "ecosystem_ref": "b646833b17ff1e5036a6fd8a6d7e75bdb1eb9914",
+  "ecosystem_repository": "ninecosystem/ecosystem",
+  "ecosystem_ref": "a541c074cae69aa5949e8d312e0a9f17409ae5c5",
   "ecosystem_bootstrap": "repository",
   "ecosystem_source_path": ".",
   "ecosystem_build_parallelism": "2",
   "sphinx_theme": "sphinx_rtd_theme",
-  "sphinx_theme_package": "sphinx-rtd-theme"
+  "sphinx_theme_package": "sphinx-rtd-theme",
+  "thin_pages": "deploy",
+  "thin_tool_repository": "ninecosystem/ecosystem",
+  "thin_tool_sha": "a541c074cae69aa5949e8d312e0a9f17409ae5c5",
+  "thin_apt_packages": "qt6-base-dev qt6-svg-dev qt6-svg-plugins qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libclang-rt-23-dev libkf6coreaddons-dev libkf6i18n-dev libkf6xmlgui-dev libkf6configwidgets-dev libkf6widgetsaddons-dev nlohmann-json3.12-dev libgtest-dev libbenchmark-dev qt6-multimedia-dev libopencv-dev libcxxopts-dev ffmpeg",
+  "thin_coverage": true
 }
