@@ -50,7 +50,7 @@ fixture::fixture() {
     board.show();
 }
 
-void fixture::open() {
+void fixture::open() const {
     cell->set_source(QUrl::fromLocalFile(files.filePath("sample.mp4")));
 }
 

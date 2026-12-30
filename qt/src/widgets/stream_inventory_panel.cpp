@@ -18,8 +18,9 @@ stream_inventory_panel::stream_inventory_panel(QWidget* parent)
     layout->setSpacing(10);
 
     summary_label = new QLabel(this);
-    summary_label->setObjectName(QStringLiteral("settings_streams_summary_label"
-    ));
+    summary_label->setObjectName(
+        QStringLiteral("settings_streams_summary_label")
+    );
     summary_label->setWordWrap(true);
     layout->addWidget(summary_label);
 

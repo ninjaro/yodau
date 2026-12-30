@@ -11,6 +11,7 @@
 #include <QTimer>
 #include <QtTest/QtTest>
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::wave_controls() {
     line_profile_panel panel;
     auto* toggle = panel.findChild<QCheckBox*>("line_wave_toggle");
@@ -51,6 +52,7 @@ void main_window_tests::wave_controls() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::wave_presets_data() {
     QTest::addColumn<int>("index");
     QTest::addColumn<QString>("width");
@@ -64,6 +66,7 @@ void main_window_tests::wave_presets_data() {
                               << QString("resonant");
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::wave_presets() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop preview presets only");
@@ -119,6 +122,7 @@ void main_window_tests::wave_presets() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::wave_custom_profile() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop preview presets only");

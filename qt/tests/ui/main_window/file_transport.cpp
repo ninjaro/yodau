@@ -11,6 +11,7 @@
 #include <QSlider>
 #include <QtTest/QtTest>
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::file_transport_states() {
     stream_board board;
     board.grid_mode()->add_stream("one");
@@ -63,6 +64,7 @@ void main_window_tests::file_transport_states() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::file_transport_routing() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop active-file transport only");

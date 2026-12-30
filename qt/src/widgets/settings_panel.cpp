@@ -786,6 +786,12 @@ void settings_panel::sync_stream_settings_candidates() const {
     }
 
     const QStringList names = configured_stream_names();
+    // The shared editor can retain a selection outside its candidate list.
+    // The settings tab must only offer sources still in the inventory.
+    const auto selected
+        = stream_settings_panel_widget->current_stream_settings().stream_name;
+    if (!selected.isEmpty() && !names.contains(selected))
+        stream_settings_panel_widget->set_active_current({});
     stream_settings_panel_widget->set_active_candidates(names);
     if (stream_settings_panel_widget->current_stream_settings()
             .stream_name.isEmpty()

@@ -142,7 +142,7 @@ bool stream_cell::eventFilter(QObject* watched, QEvent* event) {
     }
     switch (event->type()) {
     case QEvent::MouseButtonPress: {
-        auto* mouse = static_cast<QMouseEvent*>(event);
+        auto* mouse = dynamic_cast<QMouseEvent*>(event);
         if (mouse->button() == Qt::LeftButton && resize_enabled()) {
             begin_resize(mouse->globalPosition());
             return true;
@@ -151,7 +151,7 @@ bool stream_cell::eventFilter(QObject* watched, QEvent* event) {
     }
     case QEvent::MouseMove: {
         if (resizing_) {
-            auto* mouse = static_cast<QMouseEvent*>(event);
+            auto* mouse = dynamic_cast<QMouseEvent*>(event);
             if (mouse->buttons() & Qt::LeftButton) {
                 update_resize(mouse->globalPosition());
             } else {
@@ -162,7 +162,7 @@ bool stream_cell::eventFilter(QObject* watched, QEvent* event) {
         break;
     }
     case QEvent::MouseButtonRelease: {
-        auto* mouse = static_cast<QMouseEvent*>(event);
+        auto* mouse = dynamic_cast<QMouseEvent*>(event);
         if (resizing_ && mouse->button() == Qt::LeftButton) {
             update_resize(mouse->globalPosition());
             end_resize(true);

@@ -32,7 +32,8 @@ struct desktop_presentation {
     bool operator==(const desktop_presentation&) const = default;
 };
 
-/// Missing data means keep the user's existing Qt dock state, not reset Classic.
+/// Missing data means keep the user's existing Qt dock state, not reset
+/// Classic.
 [[nodiscard]] std::optional<desktop_presentation>
 load_desktop_presentation(QSettings& settings);
 [[nodiscard]] bool save_desktop_presentation(

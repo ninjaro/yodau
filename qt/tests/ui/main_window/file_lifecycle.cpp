@@ -2,11 +2,12 @@
 #include "ui/main_window_tests.hpp"
 
 #include <QLabel>
-#include <QSlider>
 #include <QPushButton>
+#include <QSlider>
 #include <QStandardPaths>
 #include <QtTest/QtTest>
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::file_lifecycle() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop transport lifecycle only");
@@ -37,10 +38,12 @@ void main_window_tests::file_lifecycle() {
     QTRY_COMPARE(f.player->playbackState(), QMediaPlayer::PausedState);
     f.board.set_application_active(false);
     f.cell->set_loop(true);
-    QVERIFY(QMetaObject::invokeMethod(
-        f.cell, "on_media_status_changed",
-        Q_ARG(QMediaPlayer::MediaStatus, QMediaPlayer::EndOfMedia)
-    ));
+    QVERIFY(
+        QMetaObject::invokeMethod(
+            f.cell, "on_media_status_changed",
+            Q_ARG(QMediaPlayer::MediaStatus, QMediaPlayer::EndOfMedia)
+        )
+    );
     f.board.set_application_active(true);
     QCOMPARE(f.player->playbackState(), QMediaPlayer::PausedState);
     f.board.set_application_active(false);
@@ -56,6 +59,7 @@ void main_window_tests::file_lifecycle() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::file_loop() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop file loop lifecycle only");
@@ -87,10 +91,12 @@ void main_window_tests::file_loop() {
     QTRY_VERIFY_WITH_TIMEOUT(f.player->position() < 1000, 3000);
     QCOMPARE(f.player->playbackState(), QMediaPlayer::PlayingState);
     f.board.set_application_active(false);
-    QVERIFY(QMetaObject::invokeMethod(
-        f.cell, "on_media_status_changed",
-        Q_ARG(QMediaPlayer::MediaStatus, QMediaPlayer::EndOfMedia)
-    ));
+    QVERIFY(
+        QMetaObject::invokeMethod(
+            f.cell, "on_media_status_changed",
+            Q_ARG(QMediaPlayer::MediaStatus, QMediaPlayer::EndOfMedia)
+        )
+    );
     QVERIFY(f.player->playbackState() != QMediaPlayer::PlayingState);
     f.board.set_application_active(true);
     QTRY_COMPARE(f.player->playbackState(), QMediaPlayer::PlayingState);

@@ -3,12 +3,13 @@
 
 #include <QLabel>
 #include <QMouseEvent>
-#include <QSlider>
-#include <QStyleOptionSlider>
 #include <QPushButton>
+#include <QSlider>
 #include <QStandardPaths>
+#include <QStyleOptionSlider>
 #include <QtTest/QtTest>
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::file_playback() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop playback controls only");
@@ -53,6 +54,7 @@ void main_window_tests::file_playback() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::file_seek() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop playback controls only");

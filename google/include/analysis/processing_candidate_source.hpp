@@ -11,13 +11,15 @@
 
 namespace yodau::core {
 
-/// Axis-aligned image bounds expressed in percentages, independent of resolution.
+/// Axis-aligned image bounds expressed in percentages, independent of
+/// resolution.
 struct processing_candidate_box_pct {
     point top_left_pct;
     point bottom_right_pct;
 };
 
-/// One detection. Coordinates use image percentages while area is in square pixels.
+/// One detection. Coordinates use image percentages while area is in square
+/// pixels.
 struct processing_candidate {
     point center_pct;
     std::optional<processing_candidate_box_pct> box_pct;
@@ -44,7 +46,7 @@ public:
         = 0;
 };
 
-processing_candidate_box_pct candidate_center_box_pct(const point center_pct);
+processing_candidate_box_pct candidate_center_box_pct(point center_pct);
 
 std::optional<processing_candidate_box_pct>
 candidate_box_from_mask_pct(const std::vector<point>& mask_pct);
@@ -52,9 +54,8 @@ candidate_box_from_mask_pct(const std::vector<point>& mask_pct);
 /// Uses mask bounds when available and a point box otherwise. Clamps confidence
 /// to [0, 1] and negative areas to zero.
 processing_candidate make_processing_candidate(
-    const point center_pct, const double area_px2,
-    std::vector<point> mask_pct = {}, const double confidence = 1.0,
-    std::optional<std::string> class_id = std::nullopt
+    point center_pct, double area_px2, std::vector<point> mask_pct = {},
+    double confidence = 1.0, std::optional<std::string> class_id = std::nullopt
 );
 
 } // namespace yodau::core

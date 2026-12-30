@@ -31,8 +31,10 @@ void main_window_tests::grid_packing_plans() {
     QCOMPARE(view.layout_cell_count(), 4);
     QCOMPARE(
         view.stream_names(),
-        QStringList({ QStringLiteral("camera-a"), QStringLiteral("camera-b"),
-                      QStringLiteral("camera-c"), QStringLiteral("camera-d") })
+        QStringList(
+            { QStringLiteral("camera-a"), QStringLiteral("camera-b"),
+              QStringLiteral("camera-c"), QStringLiteral("camera-d") }
+        )
     );
 
     view.resize(960, 210);
@@ -73,21 +75,20 @@ void main_window_tests::grid_session_sizes_and_viewport_changes() {
     view.add_stream(QStringLiteral("camera-c"));
     view.add_stream(QStringLiteral("camera-d"));
 
-    auto* scroll
-        = view.findChild<QScrollArea*>(QStringLiteral("stream_grid_scroll_area")
-        );
+    auto* scroll = view.findChild<QScrollArea*>(
+        QStringLiteral("stream_grid_scroll_area")
+    );
     QVERIFY(scroll != nullptr);
     QTRY_VERIFY(scroll->horizontalScrollBar()->isVisible());
-    QTRY_VERIFY(([&view, scroll]() {
-        for (const QString& stream_name : view.stream_names()) {
-            const stream_cell* cell = view.peek_stream_cell(stream_name);
-            if (cell == nullptr
-                || cell->geometry().bottom() >= scroll->viewport()->height()) {
-                return false;
+    QTRY_VERIFY(
+        std::ranges::all_of(
+            view.stream_names(), [&view, scroll](const QString& name) {
+                const auto* cell = view.peek_stream_cell(name);
+                return cell != nullptr
+                    && cell->geometry().bottom() < scroll->viewport()->height();
             }
-        }
-        return true;
-    }()));
+        )
+    );
 
     view.set_sizing_mode(grid_view::sizing_mode::fixed);
     stream_cell* first = view.peek_stream_cell(QStringLiteral("camera-a"));

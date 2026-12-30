@@ -29,6 +29,7 @@ app_log_entry entry(int index) {
 
 } // namespace log_tests
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::log_presentation_controls() {
     app_log_buffer buffer;
     log_toolbar_panel toolbar;
@@ -80,6 +81,7 @@ void main_window_tests::log_presentation_controls() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::log_view_freeze() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop log presentation only");
@@ -151,6 +153,7 @@ void main_window_tests::log_view_freeze() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::log_view_follow() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop log presentation only");
@@ -192,6 +195,7 @@ void main_window_tests::log_view_follow() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::log_toolbar_layout_data() {
     QTest::addColumn<int>("width");
     QTest::addColumn<bool>("rtl");
@@ -201,6 +205,7 @@ void main_window_tests::log_toolbar_layout_data() {
     QTest::newRow("wide-rtl") << 800 << true;
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::log_toolbar_layout() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop log layout only");
@@ -233,6 +238,7 @@ void main_window_tests::log_toolbar_layout() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::log_palette_ink() {
     log_area_view view;
     QVERIFY(view.append_entry(log_tests::entry(1)));
@@ -260,6 +266,7 @@ void main_window_tests::log_palette_ink() {
     }
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::log_native_scroll() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     app_log_buffer buffer;

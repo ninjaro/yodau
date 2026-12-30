@@ -14,6 +14,7 @@
 
 #include <type_traits>
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::inventory_order_controls() {
     stream_inventory_panel panel;
     QSignalSpy order_spy(&panel, &stream_inventory_panel::stream_order_changed);
@@ -112,6 +113,7 @@ void main_window_tests::inventory_order_controls() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::inventory_order_drop_data() {
     QTest::addColumn<QString>("target");
     for (const auto* target :
@@ -120,6 +122,7 @@ void main_window_tests::inventory_order_drop_data() {
     }
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::inventory_order_drop() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop order prototype only");

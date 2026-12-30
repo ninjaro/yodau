@@ -169,11 +169,10 @@ void log_toolbar_panel::build_ui() {
     connect(more, &QToolButton::toggled, filters, &QWidget::setVisible);
     connect(this, &log_toolbar_panel::view_state_changed, this, [this, more] {
         int active = !log_search_filter_edit->text().isEmpty();
-        for (auto* combo :
-             { log_area_filter_combo, log_severity_filter_combo,
-               log_stream_filter_combo, log_event_filter_combo,
-               log_line_filter_combo, log_algorithm_filter_combo,
-               log_subsystem_filter_combo }) {
+        for (auto* combo : { log_area_filter_combo, log_severity_filter_combo,
+                             log_stream_filter_combo, log_event_filter_combo,
+                             log_line_filter_combo, log_algorithm_filter_combo,
+                             log_subsystem_filter_combo }) {
             // The first item of every filter is "all".
             active += combo->currentIndex() > 0;
         }
@@ -292,8 +291,7 @@ void log_toolbar_panel::build_ui() {
     state->setWordWrap(true);
     layout->addWidget(state);
     connect(
-        freeze_view_, &QCheckBox::toggled, this,
-        [this, state](bool frozen) {
+        freeze_view_, &QCheckBox::toggled, this, [this, state](bool frozen) {
             state->setText(
                 frozen ? tr("View frozen; collection and export remain live.")
                        : tr("Collection and export remain live.")

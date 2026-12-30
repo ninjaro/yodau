@@ -45,8 +45,8 @@ namespace {
     ) {
         if (!value.empty()
             && (std::isspace(static_cast<unsigned char>(value.front())) != 0
-                || std::isspace(static_cast<unsigned char>(value.back())) != 0
-            )) {
+                || std::isspace(static_cast<unsigned char>(value.back()))
+                    != 0)) {
             fail(location + " must not have leading or trailing whitespace");
         }
     }
@@ -204,8 +204,10 @@ void validate_line_configuration(const line_configuration_document& document) {
     }
     if (stream_value.manual_processing_pixels < 16 * 16
         || stream_value.manual_processing_pixels > 7680 * 4320) {
-        fail("stream.display.manual_processing_pixels is outside supported "
-             "bounds");
+        fail(
+            "stream.display.manual_processing_pixels is outside supported "
+            "bounds"
+        );
     }
 
     const auto descriptor = processing_algorithm_descriptor_for(
@@ -350,8 +352,7 @@ line_configuration_apply_result apply_line_configuration(
             continue;
         }
         const bool used_by_other_stream = std::ranges::any_of(
-            stream_names,
-            [&](const std::string& candidate_stream) {
+            stream_names, [&](const std::string& candidate_stream) {
                 if (candidate_stream == stream_name) {
                     return false;
                 }

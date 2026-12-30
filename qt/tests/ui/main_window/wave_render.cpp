@@ -9,6 +9,7 @@
 
 #include <limits>
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::wave_render_data() {
     QTest::addColumn<bool>("closed");
     QTest::addColumn<QString>("color_mode");
@@ -21,6 +22,7 @@ void main_window_tests::wave_render_data() {
     }
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::wave_render() {
     QFETCH(bool, closed);
     QFETCH(QString, color_mode);
@@ -57,6 +59,7 @@ void main_window_tests::wave_render() {
     QVERIFY(expired != render(2400, 1.0));
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::wave_gain_bounds() {
     using namespace line_wave_renderer;
     const auto geometry

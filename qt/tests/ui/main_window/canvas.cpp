@@ -21,6 +21,7 @@
 #include <QTabWidget>
 #include <QTimer>
 #include <QtTest/QtTest>
+#include <utility>
 
 namespace canvas_tests {
 
@@ -79,14 +80,17 @@ struct fixture {
         QObject::connect(
             &settings, &settings_panel::active_line_profile_changed, &settings,
             [this](line_profile profile) {
-                static_cast<void>(controller.apply_line_profile(profile));
+                static_cast<void>(
+                    controller.apply_line_profile(std::move(profile))
+                );
             }
         );
         QObject::connect(
             &settings, &settings_panel::active_line_edit_preview_changed,
-            &settings,
-            [this](line_edit_request request) {
-                static_cast<void>(controller.apply_line_edit_preview(request));
+            &settings, [this](line_edit_request request) {
+                static_cast<void>(
+                    controller.apply_line_edit_preview(std::move(request))
+                );
             }
         );
         QObject::connect(
@@ -109,6 +113,7 @@ struct fixture {
 
 } // namespace canvas_tests
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::canvas_tools_controls() {
     canvas_tests::fixture f;
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
@@ -162,8 +167,9 @@ void main_window_tests::canvas_tools_controls() {
         = f.editor->findChild<QTabWidget*>("settings_active_editor_tabs");
     tabs->setCurrentIndex(0); // Old dock controls update the strip too.
     QCOMPARE(tool->currentIndex(), 1);
-    f.settings.set_active_line_profile(line_profile { .name = "from dock",
-                                                      .closed = true });
+    f.settings.set_active_line_profile(
+        line_profile { .name = "from dock", .closed = true }
+    );
     QCOMPARE(name->text(), QStringLiteral("from dock"));
     QVERIFY(f.control<QCheckBox>("canvas_closed")->isChecked());
     name->setFocus();
@@ -185,6 +191,7 @@ void main_window_tests::canvas_tools_controls() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::canvas_tools_draw() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop tools only");
@@ -238,6 +245,7 @@ void main_window_tests::canvas_tools_draw() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::canvas_tools_edits_data() {
     QTest::addColumn<int>("turns");
     QTest::addColumn<bool>("fit");
@@ -256,6 +264,7 @@ void main_window_tests::canvas_tools_edits_data() {
     }
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::canvas_tools_edits() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop tools only");
@@ -349,6 +358,7 @@ void main_window_tests::canvas_tools_edits() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::canvas_tools_context() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop tools only");
@@ -378,11 +388,12 @@ void main_window_tests::canvas_tools_context() {
     QVERIFY(!f.session.active_line_edit().has_value());
     QCOMPARE(tool->currentIndex(), 1); // Qt leaves the now-disabled Edit tab.
     QVERIFY(!f.board.active_cell()->has_line_edit_preview());
-    auto* modes = static_cast<QStandardItemModel*>(tool->model());
+    auto* modes = dynamic_cast<QStandardItemModel*>(tool->model());
     QVERIFY(!modes->item(2)->isEnabled());
     static_cast<void>(f.streams.set_active_stream({}));
     QVERIFY(!tool->isEnabled());
-    QVERIFY(!f.tools->isVisible()
+    QVERIFY(
+        !f.tools->isVisible()
     ); // Active container is hidden, not user intent.
     QCOMPARE(f.board.grid_mode()->layout_cell_count(), 2);
 #endif

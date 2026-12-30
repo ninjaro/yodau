@@ -28,8 +28,8 @@ public:
     processing_session_store& operator=(const processing_session_store&)
         = delete;
     processing_session_store(processing_session_store&& other) noexcept;
-    processing_session_store& operator=(processing_session_store&& other
-    ) noexcept;
+    processing_session_store&
+    operator=(processing_session_store&& other) noexcept;
 
     std::string default_algorithm_id() const;
     processing_algorithm_settings default_algorithm_settings() const;

@@ -41,23 +41,21 @@ public:
 
     [[nodiscard]] QPointF press_origin_pct() const { return press_origin_pct_; }
 
-    void sync_preview_selection(
-        const int selected_visible_index, const int point_count
-    );
+    void sync_preview_selection(int selected_visible_index, int point_count);
 
     void clear_preview();
 
-    void set_selected_vertex(const std::optional<int> vertex_index);
+    void set_selected_vertex(std::optional<int> vertex_index);
 
     press_result begin_press(
-        const std::optional<int> vertex_index, const bool segment_hit,
+        std::optional<int> vertex_index, bool segment_hit,
         const QPointF& origin_pct, const QPoint& origin_px
     );
 
     /// Starts a drag once per shape hit, when Manhattan distance in pixels
     /// reaches the threshold. A pressed vertex takes precedence.
     [[nodiscard]] bool
-    start_drag_if_threshold(const QPoint& current_px, const int threshold_px);
+    start_drag_if_threshold(const QPoint& current_px, int threshold_px);
 
     void
     update_press_origin(const QPointF& origin_pct, const QPoint& origin_px);
@@ -67,7 +65,7 @@ public:
     void reset_press();
 
     [[nodiscard]] Qt::CursorShape
-    cursor_shape(const bool vertex_hit, const bool segment_hit) const;
+    cursor_shape(bool vertex_hit, bool segment_hit) const;
 
 private:
     std::optional<int> selected_vertex_;

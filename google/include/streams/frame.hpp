@@ -6,7 +6,8 @@
 #include <vector>
 
 namespace yodau::core {
-/// Byte order within each pixel. Row padding is described independently by frame::stride.
+/// Byte order within each pixel. Row padding is described independently by
+/// frame::stride.
 enum class pixel_format { gray8, rgb24, bgr24, rgba32, bgra32 };
 
 /// Owns the pixel buffer and a monotonic timestamp. Width and height are in
@@ -33,7 +34,8 @@ enum class frame_layout_error {
     data_too_small,
 };
 
-/// Computed byte extents. Only a successful result certifies all rows accessible.
+/// Computed byte extents. Only a successful result certifies all rows
+/// accessible.
 struct frame_layout_validation {
     frame_layout_error error { frame_layout_error::none };
     std::size_t bytes_per_pixel { 0 };

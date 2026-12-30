@@ -74,7 +74,8 @@ struct line_configuration_document {
     bool operator==(const line_configuration_document&) const = default;
 };
 
-/// Override selected stream fields for this application without mutating the document.
+/// Override selected stream fields for this application without mutating the
+/// document.
 struct line_configuration_apply_options {
     std::optional<std::string> stream_name_override;
     std::optional<std::string> source_override;
@@ -83,7 +84,8 @@ struct line_configuration_apply_options {
     std::optional<std::string> virtual_camera_path_override;
 };
 
-/// Effective source identity and number of connected lines after applying overrides.
+/// Effective source identity and number of connected lines after applying
+/// overrides.
 struct line_configuration_apply_result {
     std::string stream_name;
     std::string source;
@@ -91,8 +93,10 @@ struct line_configuration_apply_result {
     size_t connected_line_count { 0 };
 };
 
-/// Check stream identity, source settings and line definitions before installation.
-/// @throws line_configuration_error if the document violates the configuration contract.
+/// Check stream identity, source settings and line definitions before
+/// installation.
+/// @throws line_configuration_error if the document violates the configuration
+/// contract.
 void validate_line_configuration(const line_configuration_document& document);
 
 /// Validate the document, then install the stream and its line bindings

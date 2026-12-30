@@ -69,8 +69,9 @@ void main_window_tests::window_state_round_trip() {
     QMainWindow restored_plain_window;
     auto* restored_plain_dock
         = new QDockWidget(QStringLiteral("Streams"), &restored_plain_window);
-    restored_plain_dock->setObjectName(QStringLiteral("main_window_streams_dock"
-    ));
+    restored_plain_dock->setObjectName(
+        QStringLiteral("main_window_streams_dock")
+    );
     restored_plain_window.addDockWidget(
         Qt::RightDockWidgetArea, restored_plain_dock
     );
@@ -99,9 +100,12 @@ void main_window_tests::window_state_round_trip() {
         const QString directory
             = temporary_directory.filePath(QString::fromLatin1(name));
         QVERIFY(QDir().mkpath(directory));
-        QVERIFY(QFile::setPermissions(
-            directory, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner
-        ));
+        QVERIFY(
+            QFile::setPermissions(
+                directory,
+                QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner
+            )
+        );
         environment.insert(
             QStringLiteral("XDG_%1_%2")
                 .arg(QString::fromLatin1(name))

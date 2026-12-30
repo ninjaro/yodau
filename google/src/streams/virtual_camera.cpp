@@ -83,8 +83,7 @@ namespace virtual_camera_support {
         }
 
         return std::ranges::all_of(
-            text.substr(prefix.size()),
-            [](const char ch) {
+            text.substr(prefix.size()), [](const char ch) {
                 return std::isdigit(static_cast<unsigned char>(ch)) != 0;
             }
         );
@@ -186,8 +185,7 @@ namespace virtual_camera_support {
 
         auto sort_paths = [&preferred_prefix](std::vector<std::string>& paths) {
             std::ranges::sort(
-                paths,
-                [&](const std::string& lhs, const std::string& rhs) {
+                paths, [&](const std::string& lhs, const std::string& rhs) {
                     const std::string lhs_name
                         = std::filesystem::path(lhs).filename().string();
                     const std::string rhs_name
@@ -563,8 +561,8 @@ void virtual_camera::release(const std::string& stream_name) {
     stop_sink(binding);
 }
 
-std::optional<frame> virtual_camera::latest_frame(const std::string& stream_name
-) const {
+std::optional<frame>
+virtual_camera::latest_frame(const std::string& stream_name) const {
     std::scoped_lock lock(mtx);
 
     const auto frame_it = latest_by_stream.find(stream_name);

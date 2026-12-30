@@ -277,7 +277,8 @@ void stream_cell::on_frame_changed(const QVideoFrame& frame) {
     update();
 }
 
-void stream_cell::on_media_status_changed(const QMediaPlayer::MediaStatus status
+void stream_cell::on_media_status_changed(
+    const QMediaPlayer::MediaStatus status
 ) {
     if (!loop_enabled) {
         return;

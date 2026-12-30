@@ -8,7 +8,8 @@
 
 namespace line_wave_renderer {
 
-/// A directed portion of a polyline. start_pos is distance from the first point.
+/// A directed portion of a polyline. start_pos is distance from the first
+/// point.
 struct path_segment {
     int index { -1 };
     QPointF a_pct;
@@ -33,18 +34,16 @@ struct hit_projection {
 double point_distance_pct(const QPointF& a_pct, const QPointF& b_pct);
 
 path_geometry
-build_path_geometry(const std::vector<QPointF>& pts_pct, const bool closed);
+build_path_geometry(const std::vector<QPointF>& pts_pct, bool closed);
 
 std::optional<hit_projection>
 project_hit(const path_geometry& geometry, const QPointF& hit_pct);
 
-int segment_hops(
-    const path_geometry& geometry, const int lhs_index, const int rhs_index
-);
+int segment_hops(const path_geometry& geometry, int lhs_index, int rhs_index);
 
 double forward_distance(
-    const path_geometry& geometry, const double origin_pos,
-    const double sample_pos, const int travel_sign
+    const path_geometry& geometry, double origin_pos, double sample_pos,
+    int travel_sign
 );
 
 } // namespace line_wave_renderer

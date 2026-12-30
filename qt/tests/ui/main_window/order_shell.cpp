@@ -15,6 +15,7 @@
 #include <QTreeWidget>
 #include <QtTest/QtTest>
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::stream_order_connects_to_grid() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop order prototype only");

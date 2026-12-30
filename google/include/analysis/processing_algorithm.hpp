@@ -16,7 +16,8 @@
 
 namespace yodau::core {
 
-/// Numeric observation from one processing result. The producer supplies the unit.
+/// Numeric observation from one processing result. The producer supplies the
+/// unit.
 struct processing_metric {
     std::string name;
     double value { 0.0 };
@@ -39,7 +40,8 @@ struct processing_overlay {
     std::optional<point> anchor_pct;
 };
 
-/// Algorithm-specific settings passed by value so implementations can retain them.
+/// Algorithm-specific settings passed by value so implementations can retain
+/// them.
 struct processing_algorithm_configuration {
     std::unordered_map<std::string, std::string> values;
 };
@@ -72,7 +74,8 @@ public:
         return default_configuration();
     }
 
-    /// The by-value API lets stateful overrides move configuration into storage.
+    /// The by-value API lets stateful overrides move configuration into
+    /// storage.
     virtual void configure(
         processing_algorithm_configuration
             configuration // NOLINT(performance-unnecessary-value-param)
@@ -92,12 +95,11 @@ public:
     process_frame(const stream& stream_value, const frame& frame_value) = 0;
 };
 
-processing_metric make_processing_metric(
-    std::string name, const double value, std::string unit = {}
-);
+processing_metric
+make_processing_metric(std::string name, double value, std::string unit = {});
 
 void add_processing_metric(
-    processing_result& result, std::string name, const double value,
+    processing_result& result, std::string name, double value,
     std::string unit = {}
 );
 
@@ -112,10 +114,11 @@ void add_algorithm_diagnostics(
     processing_result& result, const processing_algorithm& algorithm
 );
 
-/// Appends metrics in input order after prefixing each name. Units and values are unchanged.
+/// Appends metrics in input order after prefixing each name. Units and values
+/// are unchanged.
 void add_prefixed_processing_metrics(
     processing_result& result, std::vector<processing_metric> metrics,
-    const std::string_view prefix
+    std::string_view prefix
 );
 
 /// Factory catalogue keyed by normalized IDs. Finish registration before

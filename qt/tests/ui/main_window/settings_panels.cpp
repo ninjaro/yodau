@@ -53,6 +53,13 @@ void main_window_tests::settings_round_trip() {
     const stream_settings active_stream
         = panel.current_active_stream_settings();
     QCOMPARE(active_stream.stream_name, QStringLiteral("cam-2"));
+    panel.remove_stream_entry(QStringLiteral("cam-2"));
+    QCOMPARE(
+        panel.current_active_stream_settings().stream_name,
+        QStringLiteral("cam-1")
+    );
+    panel.clear_stream_entries();
+    QVERIFY(panel.current_active_stream_settings().stream_name.isEmpty());
     QCOMPARE(active_stream.labels_enabled, false);
     QCOMPARE(active_stream.standard_labels_enabled, false);
     QCOMPARE(active_stream.algorithm_id, QStringLiteral("contour_mask"));

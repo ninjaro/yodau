@@ -33,8 +33,7 @@ namespace {
         for (const auto& [key, ignored] : value.items()) {
             static_cast<void>(ignored);
             if (std::ranges::none_of(
-                    allowed,
-                    [&key](const std::string_view candidate) {
+                    allowed, [&key](const std::string_view candidate) {
                         return candidate == key;
                     }
                 )) {
@@ -70,8 +69,8 @@ namespace {
         }
     }
 
-    json parameter_value_json(const processing_algorithm_parameter_value& value
-    ) {
+    json
+    parameter_value_json(const processing_algorithm_parameter_value& value) {
         return std::visit([](const auto& item) -> json { return item; }, value);
     }
 

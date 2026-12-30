@@ -39,8 +39,8 @@ public:
     [[nodiscard]] std::optional<tripwire_dir>
     find_direction(const std::string& line_name) const;
 
-    [[nodiscard]] stream_line_connection connection(const std::string& line_name
-    ) const;
+    [[nodiscard]] stream_line_connection
+    connection(const std::string& line_name) const;
 
     [[nodiscard]] bool contains(const std::string& line_name) const;
     [[nodiscard]] line_ptr find(const std::string& line_name) const;

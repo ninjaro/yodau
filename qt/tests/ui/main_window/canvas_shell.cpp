@@ -19,6 +19,7 @@
 #include <QTimer>
 #include <QtTest/QtTest>
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::canvas_tools_preferences() {
     QTemporaryDir directory;
     QVERIFY(directory.isValid());
@@ -53,6 +54,7 @@ void main_window_tests::canvas_tools_preferences() {
     QVERIFY(!yodau::shell::load_canvas_tools(blocked));
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::canvas_tools_shell() {
     QTemporaryDir directory;
     QVERIFY(directory.isValid());
@@ -154,8 +156,8 @@ void main_window_tests::canvas_tools_shell() {
         QSettings::setPath(
             QSettings::IniFormat, QSettings::UserScope, directory.path()
         );
-        lines->toggleViewAction()->trigger(
-        ); // The original dock remains reachable.
+        lines->toggleViewAction()
+            ->trigger(); // The original dock remains reachable.
         QVERIFY(!lines->isHidden());
 #endif
     }

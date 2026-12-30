@@ -56,8 +56,8 @@ processing_session_store::default_algorithm_settings() const {
     return default_algorithm_settings_;
 }
 
-std::string
-processing_session_store::algorithm_id_for_stream(const std::string& stream_name
+std::string processing_session_store::algorithm_id_for_stream(
+    const std::string& stream_name
 ) const {
     std::scoped_lock lock(algorithms_mtx_);
     return resolved_settings_for_stream_locked(stream_name).algorithm_id;

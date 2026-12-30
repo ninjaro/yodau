@@ -12,12 +12,11 @@ QPointF clamped_pct(QPointF point_pct);
 
 std::vector<int> enabled_row_indices(const std::vector<bool>& enabled_rows);
 
-std::optional<int> row_for_visible_index(
-    const std::vector<bool>& enabled_rows, const int visible_index
-);
+std::optional<int>
+row_for_visible_index(const std::vector<bool>& enabled_rows, int visible_index);
 
 std::optional<int>
-visible_index_for_row(const std::vector<bool>& enabled_rows, const int row);
+visible_index_for_row(const std::vector<bool>& enabled_rows, int row);
 
 } // namespace active_editor_panel_support
 

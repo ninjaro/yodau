@@ -57,6 +57,7 @@ struct preferences_scope {
 
 } // namespace inspector_tests
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::inspector_preferences() {
     QTemporaryDir directory;
     QVERIFY(directory.isValid());
@@ -91,6 +92,7 @@ void main_window_tests::inspector_preferences() {
     QVERIFY(yodau::shell::load_context_inspector(blocked));
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::inspector_shell() {
     inspector_tests::preferences_scope preferences;
     QVERIFY(preferences.directory.isValid());
@@ -186,6 +188,7 @@ void main_window_tests::inspector_shell() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::inspector_layout_data() {
     QTest::addColumn<QSize>("size");
     QTest::addColumn<pool_side>("side");
@@ -202,6 +205,7 @@ void main_window_tests::inspector_layout_data() {
     }
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::inspector_layout() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop inspector only");

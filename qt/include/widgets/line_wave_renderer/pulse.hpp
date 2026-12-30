@@ -39,7 +39,7 @@ struct visual_style {
     double glow_width_k { 1.0 };
 };
 
-double clamp_unit(const double value);
+double clamp_unit(double value);
 
 double normalized_numeric_value(const QString& text);
 
@@ -54,20 +54,19 @@ visual_style style_for_line(
 
 /// Signed pixel offset at a path sample, excluding future and expired pulses.
 double displacement_px(
-    const path_geometry& geometry, const int segment_index,
-    const double sample_path_pos, const qint64 now_ms,
-    const QVector<pulse>& pulses
+    const path_geometry& geometry, int segment_index, double sample_path_pos,
+    qint64 now_ms, const QVector<pulse>& pulses
 );
 
 void add_pulses(
-    QVector<pulse>& pulses, const hit_projection& projection,
-    const qint64 now_ms, const double strength, const QString& direction,
-    const double speed, const QString& width_text, const QString& length_text,
+    QVector<pulse>& pulses, const hit_projection& projection, qint64 now_ms,
+    double strength, const QString& direction, double speed,
+    const QString& width_text, const QString& length_text,
     const QString& response_text
 );
 
 /// Retires expired pulses using the same clock as insertion.
-void prune(QHash<QString, QVector<pulse>>& waves, const qint64 now_ms);
+void prune(QHash<QString, QVector<pulse>>& waves, qint64 now_ms);
 
 } // namespace line_wave_renderer
 

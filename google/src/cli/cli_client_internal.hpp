@@ -6,7 +6,7 @@
 
 namespace yodau::core::cli_detail {
 
-std::string bool_text(const bool value);
+std::string bool_text(bool value);
 
 /// @throws std::runtime_error for an unrecognized command-line direction.
 tripwire_dir tripwire_direction(const std::string& text);

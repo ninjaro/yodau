@@ -116,8 +116,7 @@ void line_profile_panel::build_wave_controls(QVBoxLayout* layout) {
         }
     });
     connect(
-        wave_preset_, &QComboBox::currentIndexChanged, this,
-        [this](int index) {
+        wave_preset_, &QComboBox::currentIndexChanged, this, [this](int index) {
             if (index <= 0 || index > int(std::size(presets))) {
                 return;
             }

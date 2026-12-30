@@ -7,7 +7,8 @@
 
 /** Frozen synthetic hit using the live renderer, not a simulation or audio
  * scope. */
-/// Renders an example of the selected line profile without requiring a live stream.
+/// Renders an example of the selected line profile without requiring a live
+/// stream.
 class line_wave_preview final : public QWidget {
     Q_OBJECT
 

@@ -24,7 +24,7 @@ struct desktop_shell_actions {
 };
 
 void setup_desktop_shell(
-    QMainWindow& window, const desktop_shell_actions& actions,
+    QMainWindow& window, const desktop_shell_actions& shell,
     const std::function<void()>& show_settings
 );
 

@@ -19,8 +19,8 @@ bool draw(
     QPainter& painter, const path_geometry& geometry,
     const QVector<pulse>& pulses, const QSize& target_size,
     const QColor& line_color, const QString& width_text,
-    const QString& length_text, const QString& response_text,
-    const qint64 now_ms, const double display_gain = 1.0
+    const QString& length_text, const QString& response_text, qint64 now_ms,
+    double display_gain = 1.0
 );
 
 } // namespace line_wave_renderer

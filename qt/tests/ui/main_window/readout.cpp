@@ -71,6 +71,7 @@ void main_window_tests::
     QVERIFY(!timer->isActive());
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::processing_readout_states() {
     processing_sample sample;
     processing_readout view;
@@ -192,6 +193,7 @@ void main_window_tests::processing_readout_states() {
     }
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::processing_readout_lifetime() {
     QWidget parent;
     processing_readout view(&parent);
@@ -226,12 +228,14 @@ void main_window_tests::processing_readout_lifetime() {
     QCOMPARE(reads, hidden_reads + 1);
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::processing_readout_layout_data() {
     QTest::addColumn<Qt::LayoutDirection>("direction");
     QTest::newRow("ltr") << Qt::LeftToRight;
     QTest::newRow("rtl") << Qt::RightToLeft;
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::processing_readout_layout() {
     QFETCH(Qt::LayoutDirection, direction);
     processing_readout view;

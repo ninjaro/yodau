@@ -14,6 +14,7 @@
 #include <algorithm>
 #include <vector>
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::grid_order_basics() {
     stream_board board;
     auto* grid = board.grid_mode();
@@ -70,6 +71,7 @@ void main_window_tests::grid_order_basics() {
     );
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::grid_order_plans_data() {
     QTest::addColumn<bool>("fixed");
     QTest::addColumn<bool>("preserve");
@@ -92,6 +94,7 @@ void main_window_tests::grid_order_plans_data() {
     QTest::newRow("fixed-equal-vertical") << true << false << true << true;
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::grid_order_plans() {
     QFETCH(bool, fixed);
     QFETCH(bool, preserve);
@@ -181,31 +184,33 @@ void main_window_tests::grid_order_plans() {
             std::vector<packing::ordered_slot> items;
             for (const auto& name : order) {
                 const auto* cell = grid.peek_stream_cell(name);
-                items.push_back({ .aspect = cell->source_frame_aspect(),
-                                  .rotated = cell->quarter_turns() % 2 != 0 });
+                items.push_back(
+                    { .aspect = cell->source_frame_aspect(),
+                      .rotated = cell->quarter_turns() % 2 != 0 }
+                );
             }
             if (preserve) {
-                expected
-                    = packing::layout_ordered_slots({
-                                                        .viewport = viewport,
-                                                        .items = items,
-                                                        .policy = policy,
-                                                        .minimum_short_side
-                                                        = 160,
-                                                        .spacing = 6,
-                                                    })
-                          .rectangles;
+                expected = packing::layout_ordered_slots(
+                               {
+                                   .viewport = viewport,
+                                   .items = items,
+                                   .policy = policy,
+                                   .minimum_short_side = 160,
+                                   .spacing = 6,
+                               }
+                )
+                               .rectangles;
             } else {
-                expected
-                    = packing::layout_free_order_slots({
-                                                           .viewport = viewport,
-                                                           .items = items,
-                                                           .policy = policy,
-                                                           .minimum_short_side
-                                                           = 160,
-                                                           .spacing = 6,
-                                                       })
-                          .rectangles;
+                expected = packing::layout_free_order_slots(
+                               {
+                                   .viewport = viewport,
+                                   .items = items,
+                                   .policy = policy,
+                                   .minimum_short_side = 160,
+                                   .spacing = 6,
+                               }
+                )
+                               .rectangles;
             }
         }
         if (expected.size() != static_cast<std::size_t>(order.size())) {
@@ -232,7 +237,7 @@ void main_window_tests::grid_order_plans() {
     QCOMPARE(grid.preserves_stream_order(), preserve);
 }
 
-
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::adaptive_grid_exact_fit_stays_scrollbar_free() {
     grid_view grid;
     grid.resize(1284, 494);
@@ -246,10 +251,12 @@ void main_window_tests::adaptive_grid_exact_fit_stays_scrollbar_free() {
     for (const auto& name : names) {
         grid.add_stream(name);
         auto* cell = grid.peek_stream_cell(name);
-        QVERIFY(QMetaObject::invokeMethod(
-            cell, "on_frame_changed", Qt::DirectConnection,
-            Q_ARG(QVideoFrame, QVideoFrame(image))
-        ));
+        QVERIFY(
+            QMetaObject::invokeMethod(
+                cell, "on_frame_changed", Qt::DirectConnection,
+                Q_ARG(QVideoFrame, QVideoFrame(image))
+            )
+        );
     }
     auto* scroll = grid.findChild<QScrollArea*>();
     QVERIFY(scroll);

@@ -341,6 +341,8 @@ void main_window::setup_platform_layout() {
 #endif
 }
 
+// The Android implementation uses window state.
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window::show_mobile_page(const int page_index) {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     if (zones_stack != nullptr) {

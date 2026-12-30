@@ -10,9 +10,7 @@
 
 namespace yodau::core::cli_detail {
 
-std::string bool_text(const bool value) {
-    return value ? "true" : "false";
-}
+std::string bool_text(const bool value) { return value ? "true" : "false"; }
 
 tripwire_dir tripwire_direction(const std::string& text) {
     if (text == "neg_to_pos") {

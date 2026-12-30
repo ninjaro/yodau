@@ -23,14 +23,15 @@ struct fixture {
     file_transport* controls { nullptr };
 
     fixture();
-    void open();
+    void open() const;
 
     template <class T> T* control(const char* name) {
         return controls->findChild<T*>(QString::fromLatin1(name));
     }
 };
 
-/// Simulate user activation. A programmatic index change alone does not emit activated.
+/// Simulate user activation. A programmatic index change alone does not emit
+/// activated.
 void choose_rate(QComboBox* combo, double rate);
 
 } // namespace file_tests

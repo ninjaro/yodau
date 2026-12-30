@@ -173,7 +173,7 @@ void stream_inventory_panel::publish_order() {
 
 bool stream_inventory_panel::eventFilter(QObject* watched, QEvent* event) {
     if (watched == streams_list && event->type() == QEvent::KeyPress) {
-        auto* key = static_cast<QKeyEvent*>(event);
+        auto* key = dynamic_cast<QKeyEvent*>(event);
         if (key->modifiers() == Qt::ControlModifier
             && (key->key() == Qt::Key_Up || key->key() == Qt::Key_Down)) {
             move_selected(key->key() == Qt::Key_Up ? -1 : 1);

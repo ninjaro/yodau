@@ -55,8 +55,8 @@ TEST(
     );
     const auto daemon = [](const yodau::core::stream&,
                            const std::function<void(yodau::core::frame&&)>&,
-                           const std::stop_token&) {};
-    const auto push = [](const std::string&, yodau::core::frame&&) {};
+                           const std::stop_token&) { };
+    const auto push = [](const std::string&, yodau::core::frame&&) { };
 
     ASSERT_TRUE(runner.start("source", stream_ptr, daemon, push));
     ASSERT_TRUE(wait_until([&runner] { return !runner.is_running("source"); }));
@@ -81,7 +81,7 @@ TEST(stream_daemon_runner_test, exceptions_are_contained_and_reported) {
            const std::stop_token&) {
             throw std::runtime_error("capture failed");
         },
-        [](const std::string&, yodau::core::frame&&) {}
+        [](const std::string&, yodau::core::frame&&) { }
     ));
     ASSERT_TRUE(wait_until([&runner] { return !runner.is_running("source"); }));
 
@@ -97,7 +97,7 @@ TEST(stream_manager_test, naturally_completed_daemon_deactivates_and_restarts) {
     manager.set_daemon_start_hook(
         [](const yodau::core::stream&,
            const std::function<void(yodau::core::frame&&)>&,
-           const std::stop_token&) {}
+           const std::stop_token&) { }
     );
 
     manager.start_stream("source");
@@ -489,7 +489,8 @@ TEST(processing_runtime_test, hot_unplug_releases_per_stream_state) {
         = yodau::core::default_processing_algorithm_descriptors();
     ASSERT_FALSE(algorithms.empty());
     const std::string alternate_algorithm = algorithms.back().id;
-    ASSERT_TRUE(runtime.set_stream_algorithm("Rear camera", alternate_algorithm)
+    ASSERT_TRUE(
+        runtime.set_stream_algorithm("Rear camera", alternate_algorithm)
     );
 
     camera_present = false;
@@ -497,7 +498,8 @@ TEST(processing_runtime_test, hot_unplug_releases_per_stream_state) {
 
     EXPECT_FALSE(manager.find_stream("Rear camera"));
     EXPECT_TRUE(manager.detected_local_stream_names().empty());
-    EXPECT_FALSE(runtime.stream_processing_max_pixels("Rear camera").has_value()
+    EXPECT_FALSE(
+        runtime.stream_processing_max_pixels("Rear camera").has_value()
     );
     EXPECT_FALSE(runtime.stream_algorithm_overrides().contains("Rear camera"));
     manager.shutdown();

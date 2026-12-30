@@ -64,6 +64,7 @@ struct preferences_scope {
 
 } // namespace
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::processing_readout_shell() {
     preferences_scope preferences;
     QVERIFY(preferences.directory.isValid());
@@ -162,6 +163,7 @@ void main_window_tests::processing_readout_shell() {
 #endif
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::processing_readout_old_layout() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop layout only");

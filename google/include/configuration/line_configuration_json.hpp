@@ -18,7 +18,8 @@ inline constexpr std::size_t maximum_line_configuration_bytes { 4U * 1024U
 [[nodiscard]] std::string
 encode_line_configuration_json(const line_configuration_document& document);
 /// Read one configuration from at most 4 MiB of JSON.
-/// @throws line_configuration_error for empty, oversized, malformed or invalid input.
+/// @throws line_configuration_error for empty, oversized, malformed or invalid
+/// input.
 [[nodiscard]] line_configuration_document
 decode_line_configuration_json(std::string_view contents);
 

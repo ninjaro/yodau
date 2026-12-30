@@ -21,7 +21,7 @@ void active_editor_panel::set_context_inspector(const bool enabled) {
     if (contextual_ == enabled) {
         return;
     }
-    auto* root = static_cast<QVBoxLayout*>(layout());
+    auto* root = dynamic_cast<QVBoxLayout*>(layout());
     if (context_label_ == nullptr) {
         context_label_ = new QLabel(this);
         context_label_->setObjectName(QStringLiteral("inspector_context"));
@@ -91,9 +91,10 @@ void active_editor_panel::refresh_inspector() const {
     }
     QString text;
     if (!active) {
-        text
-            = tr("Geometry inspector\nActivate a visible stream from the pool. "
-                 "Stream management remains in the Streams dock.");
+        text = tr(
+            "Geometry inspector\nActivate a visible stream from the pool. "
+            "Stream management remains in the Streams dock."
+        );
     } else {
         const auto stream
             = active_stream_panel_widget->current_stream_settings().stream_name;

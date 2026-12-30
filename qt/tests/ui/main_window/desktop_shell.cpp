@@ -73,8 +73,7 @@ struct desktop_fixture {
         readout->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_P));
 #endif
         yodau::shell::setup_desktop_shell(
-            window, { import, export_action, presentation, docks },
-            [this] {
+            window, { import, export_action, presentation, docks }, [this] {
                 ++preferences_requests;
                 docks[0]->show();
             }
@@ -84,6 +83,7 @@ struct desktop_fixture {
 
 } // namespace
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void main_window_tests::desktop_shell_menus_and_shortcuts() {
 #if defined(KC_ANDROID) || defined(Q_OS_ANDROID)
     QSKIP("Desktop menus are excluded from the Android shell");
@@ -273,7 +273,8 @@ void main_window_tests::desktop_shell_menus_and_shortcuts() {
             .toByteArray(),
         layout
     );
-    QVERIFY(saved_state.contains(QStringLiteral("desktop/main_window/geometry"))
+    QVERIFY(
+        saved_state.contains(QStringLiteral("desktop/main_window/geometry"))
     );
     desktop_fixture restored;
     QVERIFY(

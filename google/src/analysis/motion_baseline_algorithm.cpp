@@ -150,8 +150,8 @@ namespace {
     double portable_impact_speed(
         const point previous, const point current, const double motion_ratio
     ) {
-        const double dx = static_cast<double>(current.x - previous.x);
-        const double dy = static_cast<double>(current.y - previous.y);
+        const auto dx = static_cast<double>(current.x - previous.x);
+        const auto dy = static_cast<double>(current.y - previous.y);
         const double distance_pct = std::hypot(dx, dy);
         const double ratio_boost = std::clamp(
             (motion_ratio - portable_minimum_motion_ratio) * 18.0, 0.0, 1.2
@@ -183,8 +183,8 @@ namespace {
             return configuration_;
         }
 
-        void configure(processing_algorithm_configuration configuration
-        ) override {
+        void
+        configure(processing_algorithm_configuration configuration) override {
             configuration_ = completed_processing_configuration(
                 algorithm_id(), std::move(configuration)
             );
@@ -398,8 +398,8 @@ namespace {
             return configuration_;
         }
 
-        void configure(processing_algorithm_configuration configuration
-        ) override {
+        void
+        configure(processing_algorithm_configuration configuration) override {
             configuration_ = completed_processing_configuration(
                 algorithm_id(), std::move(configuration)
             );

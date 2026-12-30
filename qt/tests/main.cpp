@@ -18,6 +18,7 @@
 // QApplication and unique_ptr cleanup. Only its symbol name changes; the
 // close timer and diagnostic option belong to this runner.
 #define main yodau_application_main_for_test
+// NOLINTNEXTLINE(bugprone-suspicious-include)
 #include "../src/main.cpp"
 #undef main
 

@@ -99,9 +99,9 @@ yodau::core::line_profile core_profile_from_line_editor(
 yodau::core::line_profile core_profile_from_template_settings(
     const QString& line_name, const template_apply_settings& settings_value
 ) {
-    const auto visual_width
-        = static_cast<float>(line_width_visual_value(settings_value.width_text)
-        );
+    const auto visual_width = static_cast<float>(
+        line_width_visual_value(settings_value.width_text)
+    );
     return yodau::core::make_line_profile(
         line_name.toStdString(), visual_width,
         interaction_width_value(settings_value.width_text, visual_width),
@@ -127,10 +127,12 @@ core_points_from_pct(const std::vector<QPointF>& points) {
     std::vector<yodau::core::point> converted;
     converted.reserve(points.size());
     for (const QPointF& point_value : points) {
-        converted.push_back(yodau::core::point {
-            .x = static_cast<float>(point_value.x()),
-            .y = static_cast<float>(point_value.y()),
-        });
+        converted.push_back(
+            yodau::core::point {
+                .x = static_cast<float>(point_value.x()),
+                .y = static_cast<float>(point_value.y()),
+            }
+        );
     }
     return converted;
 }
@@ -378,9 +380,11 @@ active_edit_actions::save_active_line_edit(
     }
 
     std::vector<QPointF> points;
-    points.reserve(static_cast<std::vector<QPointF>::size_type>(
-        result.request.points_pct.size()
-    ));
+    points.reserve(
+        static_cast<std::vector<QPointF>::size_type>(
+            result.request.points_pct.size()
+        )
+    );
     for (const QPointF& point_value : result.request.points_pct) {
         points.push_back(point_value);
     }
@@ -457,8 +461,8 @@ active_edit_actions::save_active_line_edit(
     }
 }
 
-QString active_edit_actions::points_str_from_pct(const std::vector<QPointF>& pts
-) {
+QString
+active_edit_actions::points_str_from_pct(const std::vector<QPointF>& pts) {
     QStringList parts;
     parts.reserve(static_cast<int>(pts.size()));
     for (const auto& p : pts) {
