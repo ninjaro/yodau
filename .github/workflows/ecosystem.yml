@@ -29,7 +29,7 @@ jobs:
       pages: true
       coverage: true
       tool-repository: ninecosystem/ecosystem
-      tool-sha: a541c074cae69aa5949e8d312e0a9f17409ae5c5
+      tool-sha: eb648bfa5f8d0c6981b6a1e6c4b74528ab44444e
       consumers: >-
         [{"name":"yodau","path":".","apt":"qt6-base-dev qt6-svg-dev qt6-svg-plugins qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libclang-rt-23-dev libkf6coreaddons-dev libkf6i18n-dev libkf6xmlgui-dev libkf6configwidgets-dev libkf6widgetsaddons-dev nlohmann-json3.12-dev libgtest-dev libbenchmark-dev qt6-multimedia-dev libopencv-dev libcxxopts-dev ffmpeg","red_probe":""}]
   pages:

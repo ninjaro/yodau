@@ -31,7 +31,7 @@ concurrency:
 jobs:
   sanitizer-tests:
     runs-on: ubuntu-26.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     env:
       CC: clang-23
       CXX: clang++-23
@@ -50,7 +50,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: ninecosystem/ecosystem
-          ref: a541c074cae69aa5949e8d312e0a9f17409ae5c5
+          ref: eb648bfa5f8d0c6981b6a1e6c4b74528ab44444e
           path: ${{ env.TOOL_SOURCE }}
           persist-credentials: false
 
@@ -77,6 +77,7 @@ jobs:
           cmake --build build
           ./build/marx sync
           ./build/marx build debug
+          cmake --build .ecosystem/build/project/desktop/debug/default --target engels__engels
           cmake --install .ecosystem/build/project/desktop/debug/default --prefix "$RUNNER_TEMP/tools"
           echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
 
