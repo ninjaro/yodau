@@ -4,6 +4,7 @@
 #include "widgets/log_area_view.hpp"
 #include "widgets/log_toolbar_panel.hpp"
 #include "widgets/settings_panel.hpp"
+#include <memory>
 
 #include <QComboBox>
 #include <QFile>
@@ -20,15 +21,17 @@ void main_window_tests::log_filters_area_and_mode() {
     app_log_buffer buffer;
 
     panel.set_log_buffer(&buffer);
-    auto* log_toolbar = panel.take_log_toolbar_widget();
+    const std::unique_ptr<log_toolbar_panel> log_toolbar(
+        panel.take_log_toolbar_widget()
+    );
     QVERIFY(log_toolbar != nullptr);
 
     log_area_view add_log_view(app_log_area::add);
-    add_log_view.set_log_toolbar(log_toolbar);
+    add_log_view.set_log_toolbar(log_toolbar.get());
     log_area_view streams_log_view(app_log_area::streams);
-    streams_log_view.set_log_toolbar(log_toolbar);
+    streams_log_view.set_log_toolbar(log_toolbar.get());
     log_area_view active_log_view(app_log_area::active);
-    active_log_view.set_log_toolbar(log_toolbar);
+    active_log_view.set_log_toolbar(log_toolbar.get());
 
     auto* log_mode_combo = log_toolbar->findChild<QComboBox*>(
         QStringLiteral("settings_log_mode_combo")
@@ -117,15 +120,17 @@ void main_window_tests::log_filters_severity_stream_and_subsystem() {
     app_log_buffer buffer;
 
     panel.set_log_buffer(&buffer);
-    auto* log_toolbar = panel.take_log_toolbar_widget();
+    const std::unique_ptr<log_toolbar_panel> log_toolbar(
+        panel.take_log_toolbar_widget()
+    );
     QVERIFY(log_toolbar != nullptr);
 
     log_area_view add_log_view(app_log_area::add);
-    add_log_view.set_log_toolbar(log_toolbar);
+    add_log_view.set_log_toolbar(log_toolbar.get());
     log_area_view streams_log_view(app_log_area::streams);
-    streams_log_view.set_log_toolbar(log_toolbar);
+    streams_log_view.set_log_toolbar(log_toolbar.get());
     log_area_view active_log_view(app_log_area::active);
-    active_log_view.set_log_toolbar(log_toolbar);
+    active_log_view.set_log_toolbar(log_toolbar.get());
 
     auto* log_mode_combo = log_toolbar->findChild<QComboBox*>(
         QStringLiteral("settings_log_mode_combo")
