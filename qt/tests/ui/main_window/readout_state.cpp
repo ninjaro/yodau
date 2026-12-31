@@ -57,6 +57,17 @@ void main_window_tests::processing_readout_observations() {
         QCOMPARE(sample.metrics.processed_width, 64);
         QCOMPARE(sample.metrics.processed_height, 48);
         QVERIFY(!sample.metrics.processing_summary.isEmpty());
+
+        // The core rate limit starts when the worker processes the frame,
+        // after the GUI scheduled it. Wait a full interval after delivery
+        // so the second frame is eligible even when the worker starts late.
+        const int fps = sample.metrics.effective_core_fps;
+        QVERIFY(fps > 0);
+        const int interval_ms = (1000 + fps - 1) / fps;
+        QTRY_VERIFY_WITH_TIMEOUT(
+            controller.active_processing_sample().result_age_ms >= interval_ms,
+            2000
+        );
     }
 
     QImage second(128, 64, QImage::Format_RGB888);

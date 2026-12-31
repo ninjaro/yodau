@@ -37,6 +37,9 @@ jobs:
       CXX: clang++-23
       CMAKE_GENERATOR: Ninja
       CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      # Missing-file fixtures must not enumerate USB cameras via libgphoto2.
+      # Keep file decoders and all sanitizer diagnostics active.
+      OPENCV_VIDEOIO_PRIORITY_GPHOTO2: '0'
       TOOL_SOURCE: .ecosystem/tooling/source
       BOT_SOURCE: .ecosystem/tooling/bot
       MONITOR_SOURCE: .ecosystem/tooling/monitor
