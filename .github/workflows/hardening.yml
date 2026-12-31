@@ -39,6 +39,7 @@ jobs:
       CMAKE_BUILD_PARALLEL_LEVEL: '2'
       TOOL_SOURCE: .ecosystem/tooling/source
       BOT_SOURCE: .ecosystem/tooling/bot
+      MONITOR_SOURCE: .ecosystem/tooling/monitor
     steps:
       - name: Checkout project
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -96,6 +97,24 @@ jobs:
             git -C "$TOOL_SOURCE" rev-parse HEAD
           } > "$report_root/versions.txt"
 
+      # The Monitor CLI facade omits the Qt heartbeat library. Install both
+      # manifest exports from the developer graph before probing the SDK.
+      - name: Check out Monitor
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ninjaro/peepbooth
+          ref: 6f0eac091dc73dca72d938ad4154a830cadf66ba
+          path: ${{ env.MONITOR_SOURCE }}
+          persist-credentials: false
+
+      - name: Install the Monitor client and Qt SDK
+        working-directory: ${{ env.MONITOR_SOURCE }}
+        run: |
+          marx sync
+          marx build debug watchdog_qt:qt
+          cmake --install .ecosystem/build/project/desktop/debug/default \
+            --prefix "$GITHUB_WORKSPACE/.ecosystem/hardening-sdk"
+
       - name: Generate and verify standalone build surface
         shell: bash
         run: |
@@ -106,9 +125,8 @@ jobs:
             exit 1
           fi
           cmake -S . -B build-standalone -G Ninja \
-            -DCMAKE_BUILD_TYPE=Debug
-          # The outer facade builds the real Monitor/Packing provider closure
-          # and its application; app__app belongs to the inner graph only.
+            -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="$PWD/.ecosystem/hardening-sdk"
+          # The outer facade probes Monitor and builds the remaining providers.
           cmake --build build-standalone --parallel 2
           cmake --install build-standalone --prefix "$PWD/.ecosystem/hardening-sdk"
 
